@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juntos há — Adrielly</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0f3b78, #061224 72%);
+      color: #eef6ff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Corações azuis caindo */
+    .coracoes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .coracao {
+      position: absolute;
+      top: -24px;
+      color: #6bc2ff;
+      opacity: 0;
+      filter: drop-shadow(0 0 6px rgba(107, 194, 255, 0.45));
+      animation: cair linear infinite;
+      user-select: none;
+    }
+    @keyframes cair {
+      0% { transform: translate3d(0, -10vh, 0) scale(0.85); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.75; }
+      100% { transform: translate3d(var(--drift, 14px), 108vh, 0) scale(1.05); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 600px;
+      background: rgba(12, 34, 68, 0.84);
+      border: 1px solid rgba(130, 198, 255, 0.26);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #7cc4ff;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .titulo-contagem {
+      font-size: 14px;
+      color: #9ad2ff;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Grade simétrica sem buraco no mobile */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .box {
+      background: rgba(5, 19, 41, 0.84);
+      border: 1px solid rgba(130, 198, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .box-destaque {
+      background: linear-gradient(160deg, rgba(31, 108, 204, 0.34), rgba(5, 19, 41, 0.9));
+      border-color: rgba(124, 196, 255, 0.45);
+    }
+    .slot {
+      height: 36px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .num {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 36px;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+    .slide-up {
+      animation: deslizarSubindo 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes deslizarSubindo {
+      0% { transform: translateY(75%); opacity: 0.15; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .label {
+      font-size: 12px;
+      color: #9bc8f2;
+      margin-top: 4px;
+    }
+    .mini-sub {
+      font-size: 11px;
+      color: #d6ecff;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    /* Bloco da música */
+    .musica-box {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(5, 19, 41, 0.68);
+      border: 1px solid rgba(130, 198, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .musica-info {
+      font-size: 13px;
+      color: #d6ecff;
+    }
+    .musica-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-link {
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #061224;
+      background: #7cc4ff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-link.secundario {
+      background: rgba(124, 196, 255, 0.16);
+      color: #dff2ff;
+      border: 1px solid rgba(124, 196, 255, 0.35);
+    }
+    .btn-link:active { transform: scale(0.97); }
+    .audio-aviso {
+      font-size: 11px;
+      color: #9bc8f2;
+    }
+
+    .rodape {
+      margin-top: 22px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    .criado-em {
+      margin-top: 8px;
+      font-size: 11px;
+      color: rgba(190, 226, 255, 0.72);
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="coracoes" id="coracoes" aria-hidden="true"></div>
+
+  <main class="card">
+    <span class="tag">Sem limite de tempo</span>
+    <h1>Juntos há</h1>
+    <p class="titulo-contagem">desde o dia que se falamos novamente</p>
+
+    <div class="grid">
+      <div class="box">
+        <div class="slot"><div class="num" id="meses">0</div></div>
+        <div class="label">Meses</div>
+      </div>
+      <div class="box">
+        <div class="slot"><div class="num" id="dias">0</div></div>
+        <div class="label">Dias</div>
+      </div>
+      <div class="box">
+        <div class="slot"><div class="num" id="horas">00</div></div>
+        <div class="label">Horas</div>
+      </div>
+      <div class="box">
+        <div class="slot"><div class="num" id="minutos">00</div></div>
+        <div class="label">Minutos</div>
+      </div>
+      <div class="box">
+        <div class="slot"><div class="num" id="segundos">00</div></div>
+        <div class="label">Segundos</div>
+      </div>
+      <div class="box box-destaque">
+        <div class="slot"><div class="num" id="total-dias">0</div></div>
+        <div class="label">Dias no total</div>
+        <div class="mini-sub">contando ∞</div>
+      </div>
+    </div>
+
+    <section class="musica-box" aria-label="Música do casal">
+      <div class="musica-info">🎵 <strong>All of Me</strong> — John Legend</div>
+      <audio id="player" preload="metadata" loop>
+        <source src="musica.mp3" type="audio/mpeg" />
+      </audio>
+      <div class="musica-acoes">
+        <button type="button" class="btn-link" id="btn-audio">Tocar música 💙</button>
+        <a
+          class="btn-link secundario"
+          href="https://open.spotify.com/search/All%20of%20Me%20John%20Legend"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Spotify</a>
+        <a
+          class="btn-link secundario"
+          href="https://music.youtube.com/search?q=All+of+Me+John+Legend"
+          target="_blank"
+          rel="noopener noreferrer"
+        >YouTube Music</a>
+      </div>
+      <div class="audio-aviso" id="audio-aviso">
+        Toque na tela para tentar iniciar o MP3 local (<code>musica.mp3</code>) ou use os apps.
+      </div>
+    </section>
+
+    <p class="rodape">EU TE AMO ADRIELLY 💙</p>
+    <p class="criado-em">site criado dia 25:12 às 6:30</p>
+  </main>
+
+  <script>
+    const DATA_INICIO = new Date("2026-09-10T00:00:00-03:00");
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const anteriores = {
+      meses: null,
+      dias: null,
+      horas: null,
+      minutos: null,
+      segundos: null,
+      "total-dias": null,
+    };
+
+    function setValorComSlide(id, novoValor) {
+      const el = document.getElementById(id);
+      if (!el || anteriores[id] === novoValor) return;
+
+      anteriores[id] = novoValor;
+      el.textContent = novoValor;
+      el.classList.remove("slide-up");
+      void el.offsetWidth;
+      el.classList.add("slide-up");
+    }
+
+    function calcularMesesEDias(inicio, agora) {
+      if (agora <= inicio) return { meses: 0, dias: 0, restoMs: 0 };
+
+      let meses =
+        (agora.getFullYear() - inicio.getFullYear()) * 12 +
+        (agora.getMonth() - inicio.getMonth());
+
+      let ancora = new Date(inicio.getTime());
+      ancora.setMonth(ancora.getMonth() + meses);
+
+      if (ancora > agora) {
+        meses -= 1;
+        ancora = new Date(inicio.getTime());
+        ancora.setMonth(ancora.getMonth() + meses);
+      }
+
+      const restoMs = agora - ancora;
+      const dias = Math.floor(restoMs / (1000 * 60 * 60 * 24));
+      return { meses, dias, restoMs: restoMs % (1000 * 60 * 60 * 24) };
+    }
+
+    function atualizarContador() {
+      const agora = new Date();
+      const diffTotal = Math.max(0, agora - DATA_INICIO);
+      const totalDias = Math.floor(diffTotal / (1000 * 60 * 60 * 24));
+
+      const { meses, dias, restoMs } = calcularMesesEDias(DATA_INICIO, agora);
+      let diff = Math.max(0, restoMs);
+      const horas = pad(Math.floor(diff / (1000 * 60 * 60)));
+      diff %= 1000 * 60 * 60;
+      const minutos = pad(Math.floor(diff / (1000 * 60)));
+      diff %= 1000 * 60;
+      const segundos = pad(Math.floor(diff / 1000));
+
+      setValorComSlide("meses", String(meses));
+      setValorComSlide("dias", String(dias));
+      setValorComSlide("horas", horas);
+      setValorComSlide("minutos", minutos);
+      setValorComSlide("segundos", segundos);
+      setValorComSlide("total-dias", String(totalDias));
+    }
+
+    function criarCoracoesAzuis() {
+      const container = document.getElementById("coracoes");
+      const quantidade = 26;
+      const tons = ["#59b8ff", "#87ceff", "#3b9eff", "#a8dcff"];
+
+      for (let i = 0; i < quantidade; i++) {
+        const heart = document.createElement("span");
+        heart.className = "coracao";
+        heart.textContent = "💙";
+
+        const duration = 6.5 + Math.random() * 7.5;
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = 9 + Math.random() * 6 + "px";
+        heart.style.animationDuration = duration + "s";
+        heart.style.animationDelay = -(Math.random() * duration) + "s";
+        heart.style.setProperty("--drift", (Math.random() * 36 - 18).toFixed(1) + "px");
+        heart.style.color = tons[i % tons.length];
+
+        container.appendChild(heart);
+      }
+    }
+
+    const audio = document.getElementById("player");
+    const btnAudio = document.getElementById("btn-audio");
+    const avisoAudio = document.getElementById("audio-aviso");
+
+    async function tocarOuPausar() {
+      if (!audio) return;
+      try {
+        if (audio.paused) {
+          await audio.play();
+          btnAudio.textContent = "Pausar música";
+          avisoAudio.textContent = "Tocando All of Me em loop.";
+        } else {
+          audio.pause();
+          btnAudio.textContent = "Tocar música 💙";
+        }
+      } catch (_) {
+        avisoAudio.textContent = "Envie musica.mp3 na raiz do repositório para tocar direto aqui.";
+      }
+    }
+
+    btnAudio?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      tocarOuPausar();
+    });
+
+    document.addEventListener("pointerdown", async () => {
+      if (audio && audio.paused) {
+        try {
+          await audio.play();
+          btnAudio.textContent = "Pausar música";
+          avisoAudio.textContent = "Tocando All of Me em loop.";
+        } catch (_) {}
+      }
+    }, { once: true });
+
+    criarCoracoesAzuis();
+    atualizarContador();
+    setInterval(atualizarContador, 1000);
+  </script>
+</body>
+</html>
