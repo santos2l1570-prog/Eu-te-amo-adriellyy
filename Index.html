@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosso Tempo Juntos</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0f3b78, #061224 72%);
+      color: #eef6ff;
+    }
+    .card {
+      width: 100%;
+      max-width: 620px;
+      background: rgba(12, 34, 68, 0.75);
+      border: 1px solid rgba(130, 198, 255, 0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #7cc4ff;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .sub {
+      font-size: 14px;
+      color: #bfdfff;
+      margin-bottom: 22px;
+    }
+    .fotos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .foto-box {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(145, 208, 255, 0.35);
+      background: #0a2347;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .foto-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .legenda {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #eef6ff;
+      background: linear-gradient(transparent, rgba(4, 15, 33, 0.9));
+    }
+    .titulo-contagem {
+      font-size: 13px;
+      color: #9ad2ff;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 500px) {
+      .grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .box {
+      background: rgba(5, 19, 41, 0.75);
+      border: 1px solid rgba(130, 198, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px 8px;
+    }
+    .num {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .label {
+      font-size: 12px;
+      color: #9bc8f2;
+      margin-top: 4px;
+    }
+    .rodape {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #cbe6ff;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag">Sem limite de tempo</span>
+    <h1>Juntos há</h1>
+    <p class="sub">Contando cada segundo até onde der.</p>
+
+    <section class="fotos" aria-label="Nossas fotos">
+      <div class="foto-box">
+        <img
+          src="anel.jpg"
+          alt="Anel de aliança"
+          onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Suba anel.jpg', style: 'color:#9ad2ff;font-size:13px' }))"
+        />
+        <div class="legenda">Aliança</div>
+      </div>
+      <div class="foto-box">
+        <img
+          src="casal.jpg"
+          alt="Casal negro juntos"
+          onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Suba casal.jpg', style: 'color:#9ad2ff;font-size:13px' }))"
+        />
+        <div class="legenda">Nós dois</div>
+      </div>
+    </section>
+
+    <p class="titulo-contagem">Tempo subindo ao vivo</p>
+    <div class="grid">
+      <div class="box">
+        <div class="num" id="dias">106</div>
+        <div class="label">Dias</div>
+      </div>
+      <div class="box">
+        <div class="num" id="horas">00</div>
+        <div class="label">Horas</div>
+      </div>
+      <div class="box">
+        <div class="num" id="minutos">00</div>
+        <div class="label">Minutos</div>
+      </div>
+      <div class="box">
+        <div class="num" id="segundos">00</div>
+        <div class="label">Segundos</div>
+      </div>
+    </div>
+
+    <p class="rodape" id="rodape">Começou em 10/09/2026 e segue contando.</p>
+  </main>
+
+  <script>
+    // Base de 106 dias atrás a partir de agora (ou troque para a data exata do início)
+    const DIAS_INICIAIS = 106;
+    const DATA_INICIO = new Date(Date.now() - DIAS_INICIAIS * 24 * 60 * 60 * 1000);
+
+    const pad = (n) => String(n).padStart(2, "0");
+
+    function atualizarContador() {
+      const agora = new Date();
+      let diff = Math.max(0, agora - DATA_INICIO);
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff %= 1000 * 60 * 60 * 24;
+      const horas = Math.floor(diff / (1000 * 60 * 60));
+      diff %= 1000 * 60 * 60;
+      const minutos = Math.floor(diff / (1000 * 60));
+      diff %= 1000 * 60;
+      const segundos = Math.floor(diff / 1000);
+
+      document.getElementById("dias").textContent = dias;
+      document.getElementById("horas").textContent = pad(horas);
+      document.getElementById("minutos").textContent = pad(minutos);
+      document.getElementById("segundos").textContent = pad(segundos);
+    }
+
+    document.getElementById("rodape").textContent =
+      "Contando desde " + DATA_INICIO.toLocaleDateString("pt-BR") + " — sem data pra parar.";
+
+    atualizarContador();
+    setInterval(atualizarContador, 1000);
+  </script>
+</body>
+</html>
