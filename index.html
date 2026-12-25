@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juntos há — Adrielly</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0f3b78, #061224 72%);
+      color: #eef6ff;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(12, 34, 68, 0.78);
+      border: 1px solid rgba(130, 198, 255, 0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #7cc4ff;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .titulo-contagem {
+      font-size: 14px;
+      color: #9ad2ff;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 500px) {
+      .grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .box {
+      background: rgba(5, 19, 41, 0.78);
+      border: 1px solid rgba(130, 198, 255, 0.22);
+      border-radius: 16px;
+      padding: 18px 8px;
+    }
+    .num {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .label {
+      font-size: 12px;
+      color: #9bc8f2;
+      margin-top: 4px;
+    }
+    .rodape {
+      margin-top: 24px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag">Sem limite de tempo</span>
+    <h1>Juntos há</h1>
+    <p class="titulo-contagem">desde o dia que se falamos novamente</p>
+
+    <div class="grid">
+      <div class="box">
+        <div class="num" id="dias">0</div>
+        <div class="label">Dias</div>
+      </div>
+      <div class="box">
+        <div class="num" id="horas">00</div>
+        <div class="label">Horas</div>
+      </div>
+      <div class="box">
+        <div class="num" id="minutos">00</div>
+        <div class="label">Minutos</div>
+      </div>
+      <div class="box">
+        <div class="num" id="segundos">00</div>
+        <div class="label">Segundos</div>
+      </div>
+    </div>
+
+    <p class="rodape">eu te amo Adrielly 💙</p>
+  </main>
+
+  <script>
+    // Data fixa em BRT (-03:00). Troque hora/minuto se souber o horário exato.
+    const DATA_INICIO = new Date("2026-09-10T00:00:00-03:00");
+    const pad = (n) => String(n).padStart(2, "0");
+
+    function atualizarContador() {
+      const agora = new Date();
+      let diff = Math.max(0, agora - DATA_INICIO);
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff %= 1000 * 60 * 60 * 24;
+      const horas = Math.floor(diff / (1000 * 60 * 60));
+      diff %= 1000 * 60 * 60;
+      const minutos = Math.floor(diff / (1000 * 60));
+      diff %= 1000 * 60;
+      const segundos = Math.floor(diff / 1000);
+
+      document.getElementById("dias").textContent = dias;
+      document.getElementById("horas").textContent = pad(horas);
+      document.getElementById("minutos").textContent = pad(minutos);
+      document.getElementById("segundos").textContent = pad(segundos);
+    }
+
+    atualizarContador();
+    setInterval(atualizarContador, 1000);
+  </script>
+</body>
+</html>
