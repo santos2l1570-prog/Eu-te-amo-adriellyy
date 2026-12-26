@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="tema-romantica">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#061224" />
+  <meta property="og:title" content="Juntos há — Adrielly" />
+  <meta property="og:description" content="EU TE AMO, ADRIELLY 💙" />
+  <title>Juntos há — Adrielly</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      min-height: 100%;
+      background: #061224 radial-gradient(circle at top, #0f3b78, #061224 72%) fixed;
+      overscroll-behavior-x: none;
+      overflow-x: clip;
+      transition: background 0.6s ease;
+    }
+    html.tema-romantica {
+      background: #061224 radial-gradient(circle at top, #0f3b78, #061224 72%) fixed;
+    }
+    html.tema-intima {
+      background: #040c1a radial-gradient(circle at top, #0a2855, #040c1a 72%) fixed;
+    }
+    html.tema-fechada {
+      background: #02060e radial-gradient(circle at top, #051530, #02060e 72%) fixed;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: transparent;
+      color: #eef6ff;
+      overscroll-behavior-x: none;
+      overflow-x: clip;
+      position: relative;
+      transition: background 0.6s ease;
+    }
+
+    /* Corações azuis caindo */
+    .coracoes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .coracao {
+      position: absolute;
+      top: -24px;
+      color: #6bc2ff;
+      opacity: 0;
+      filter: drop-shadow(0 0 6px rgba(107, 194, 255, 0.45));
+      animation: cair linear infinite;
+      user-select: none;
+    }
+    @keyframes cair {
+      0% { transform: translate3d(0, -10vh, 0) scale(0.85); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.75; }
+      100% { transform: translate3d(var(--drift, 14px), 108vh, 0) scale(1.05); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 600px;
+      background: rgba(12, 34, 68, 0.84);
+      border: 1px solid rgba(130, 198, 255, 0.26);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+      transition: background 0.6s ease, border-color 0.6s ease;
+    }
+    html.tema-intima .card {
+      background: rgba(8, 24, 50, 0.88);
+      border-color: rgba(110, 178, 245, 0.24);
+    }
+    html.tema-fechada .card {
+      background: rgba(4, 13, 30, 0.92);
+      border-color: rgba(86, 150, 224, 0.22);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #7cc4ff;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .titulo-contagem {
+      font-size: 14px;
+      color: #9ad2ff;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Grade simétrica sem buraco no mobile */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .box {
+      background: rgba(5, 19, 41, 0.84);
+      border: 1px solid rgba(130, 198, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .box-destaque {
+      background: linear-gradient(160deg, rgba(31, 108, 204, 0.34), rgba(5, 19, 41, 0.9));
+      border-color: rgba(124, 196, 255, 0.45);
+    }
+    .slot {
+      height: 36px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .num {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 36px;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+    .slide-up {
+      animation: deslizarSubindo 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes deslizarSubindo {
+      0% { transform: translateY(75%); opacity: 0.15; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .label {
+      font-size: 12px;
+      color: #9bc8f2;
+      margin-top: 4px;
+    }
+    .mini-sub {
+      font-size: 11px;
+      color: #d6ecff;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    /* Bloco de frases curtas */
+    .frases-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(5, 19, 41, 0.72);
+      border: 1px solid rgba(130, 198, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .frases-abas {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .aba-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .aba-frase {
+      border: 1px solid rgba(130, 198, 255, 0.28);
+      background: rgba(12, 34, 68, 0.65);
+      color: #cfe9ff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .aba-frase.ativa {
+      background: #7cc4ff;
+      color: #061224;
+      border-color: #7cc4ff;
+    }
+    .selo-18 {
+      font-size: 11px;
+      line-height: 1;
+      opacity: 0.85;
+      user-select: none;
+    }
+    .frase-atual {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(15, 59, 120, 0.32);
+      color: #ffffff;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .btn-trocar-frase {
+      align-self: center;
+      border: 1px solid rgba(124, 196, 255, 0.36);
+      background: rgba(124, 196, 255, 0.14);
+      color: #dff2ff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Bloco das músicas com embeds do Spotify */
+    .musicas-lista {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .musica-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(5, 19, 41, 0.68);
+      border: 1px solid rgba(130, 198, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .musica-info {
+      font-size: 13px;
+      color: #d6ecff;
+    }
+    .spotify-frame {
+      width: 100%;
+      height: 152px;
+      border: 0;
+      border-radius: 12px;
+    }
+    .legenda-musica {
+      font-size: 10.5px;
+      color: rgba(196, 229, 255, 0.78);
+      letter-spacing: 0.2px;
+      line-height: 1.35;
+    }
+
+    /* Cards dos vídeos do TikTok */
+    .video-tiktok-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(5, 19, 41, 0.72);
+      border: 1px solid rgba(130, 198, 255, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .video-tiktok-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .video-tiktok-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(31, 108, 204, 0.34), rgba(12, 34, 68, 0.85));
+      border: 1px solid rgba(124, 196, 255, 0.42);
+      color: #ffffff;
+      text-decoration: none;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .video-tiktok-link:hover {
+      transform: translateY(-2px);
+      border-color: #7cc4ff;
+    }
+    .video-tiktok-selo {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #9ad2ff;
+      font-weight: 700;
+    }
+    .video-tiktok-cta {
+      font-size: 12px;
+      color: #cfe9ff;
+    }
+
+    /* Cantinho de desabafo */
+    .desabafo-box {
+      margin-top: 20px;
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(5, 19, 41, 0.76);
+      border: 1px solid rgba(130, 198, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+    .desabafo-titulo {
+      font-size: 14px;
+      font-weight: 600;
+      color: #bfe3ff;
+      text-align: center;
+    }
+    .desabafo-fixo {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15, 59, 120, 0.35);
+      border: 1px solid rgba(124, 196, 255, 0.28);
+      color: #eef6ff;
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+    .desabafo-texto {
+      width: 100%;
+      min-height: 96px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1px solid rgba(130, 198, 255, 0.26);
+      background: rgba(10, 29, 58, 0.9);
+      color: #ffffff;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.45;
+      outline: none;
+    }
+    .desabafo-texto::placeholder {
+      color: rgba(176, 214, 245, 0.55);
+    }
+    .desabafo-texto:focus {
+      border-color: #7cc4ff;
+    }
+    .desabafo-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .desabafo-status {
+      font-size: 11px;
+      color: rgba(176, 214, 245, 0.78);
+    }
+    .botoes-desabafo {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .enviar-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .nota-seta {
+      font-size: 11.5px;
+      color: #a9dbff;
+      font-style: italic;
+      letter-spacing: 0.2px;
+    }
+    .btn-acao {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #7cc4ff;
+      color: #061224;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-acao.secundario {
+      background: rgba(124, 196, 255, 0.14);
+      color: #dff2ff;
+      border: 1px solid rgba(124, 196, 255, 0.32);
+    }
+
+    .rodape {
+      margin-top: 22px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    .criado-em {
+      margin-top: 8px;
+      font-size: 11px;
+      color: rgba(190, 226, 255, 0.72);
+      letter-spacing: 0.3px;
+    }
+    .link-carta-wrap {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .link-carta {
+      border: 0;
+      background: transparent;
+      color: rgba(169, 219, 255, 0.72);
+      font-size: 11.5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .link-carta:hover {
+      color: #ffffff;
+    }
+
+    /* Cofre exclusivo com senha */
+    .exclusivo-box {
+      margin-top: 18px;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(16, 54, 108, 0.65), rgba(4, 16, 36, 0.92));
+      border: 1px solid rgba(124, 196, 255, 0.34);
+      box-shadow: inset 0 0 28px rgba(89, 184, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .exclusivo-selo {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #8fd0ff;
+      font-weight: 700;
+    }
+    .exclusivo-codigo-ativo {
+      font-size: 11.5px;
+      color: #a9dbff;
+      letter-spacing: 0.6px;
+    }
+    .exclusivo-form {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .exclusivo-input {
+      width: 150px;
+      text-align: center;
+      letter-spacing: 3px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(130, 198, 255, 0.35);
+      background: rgba(6, 21, 46, 0.95);
+      color: #ffffff;
+      outline: none;
+    }
+    .exclusivo-input:focus {
+      border-color: #7cc4ff;
+      box-shadow: 0 0 0 3px rgba(124, 196, 255, 0.16);
+    }
+    .exclusivo-erro {
+      min-height: 18px;
+      font-size: 12px;
+      color: #ff9eb5;
+    }
+    .exclusivo-revelado {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: deslizarSubindo 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .exclusivo-revelado.visivel {
+      display: flex;
+    }
+    .pergunta-coracao {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(9, 32, 68, 0.72);
+      border: 1px solid rgba(130, 198, 255, 0.25);
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #e6f4ff;
+    }
+    .btn-nao-sabia {
+      align-self: center;
+      border: 1px solid rgba(145, 212, 255, 0.5);
+      background: linear-gradient(135deg, rgba(89, 184, 255, 0.26), rgba(24, 86, 168, 0.45));
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .btn-nao-sabia:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(89, 184, 255, 0.28);
+    }
+    .btn-nao-sabia:disabled {
+      opacity: 0.65;
+      cursor: default;
+      transform: none;
+    }
+    .slide-exclusivo {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateX(36px);
+      transition: max-height 0.7s ease, opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide-exclusivo.aberto {
+      max-height: 220px;
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .frase-agulhas {
+      padding: 16px 14px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(31, 108, 204, 0.36), rgba(7, 24, 54, 0.92));
+      border: 1px solid rgba(140, 208, 255, 0.5);
+      box-shadow: 0 12px 30px rgba(15, 78, 168, 0.35);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #ffffff;
+    }
+    .btn-trancar-cofre {
+      align-self: center;
+      margin-top: 2px;
+      border: 1px solid rgba(124, 196, 255, 0.32);
+      background: rgba(124, 196, 255, 0.12);
+      color: #cfe9ff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tremer {
+      animation: tremerSenha 0.32s ease;
+    }
+    @keyframes tremerSenha {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Modal discreto da carta */
+    .modal-carta {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(2, 8, 18, 0.82);
+      backdrop-filter: blur(8px);
+    }
+    .modal-carta.aberto {
+      display: flex;
+    }
+    .modal-carta-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 22px 18px;
+      background: rgba(8, 24, 50, 0.96);
+      border: 1px solid rgba(130, 198, 255, 0.34);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-carta-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-carta-titulo {
+      font-size: 14px;
+      font-weight: 700;
+      color: #bfe3ff;
+    }
+    .modal-carta-texto {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #eef6ff;
+      white-space: pre-line;
+    }
+    .modal-carta-acoes {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Botão voltar ao topo */
+    .btn-topo {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      border: 1px solid rgba(154, 210, 255, 0.45);
+      background: rgba(12, 46, 94, 0.92);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .btn-topo.visivel {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="tema-romantica">
+  <div class="coracoes" id="coracoes" aria-hidden="true"></div>
+
+  <main class="card" id="topo">
+    <span class="tag">Sem limite de tempo</span>
+    <h1>Juntos há</h1>
+    <p class="titulo-contagem">Até quando Deus quiser</p>
+
+    <div class="grid">
+      <div class="box">
+        <div class="slot"><div class="num" id="meses">0</div></div>
+        <div class="label">Meses</div>
+      </div>
+      <div class="box">
+        <div class="slot"><div class="num" id="dias">0</div></div>
+        <div class="label">Dias</div>
+      </div>
+      <div class="box">
+        <div class="slot"><div class="num" id="horas">00</div></div>
+        <div class="label">Horas</div>
+      </div>
+      <div class="box">
+        <div class="slot"><div class="num" id="minutos">00</div></div>
+        <div class="label">Minutos</div>
+      </div>
+      <div class="box">
+        <div class="slot"><div class="num" id="segundos">00</div></div>
+        <div class="label">Segundos</div>
+      </div>
+      <div class="box box-destaque">
+        <div class="slot"><div class="num" id="total-dias">0</div></div>
+        <div class="label">Dias no total</div>
+        <div class="mini-sub">contando ∞</div>
+      </div>
+    </div>
+
+    <section class="frases-box" aria-label="Frases curtas">
+      <div class="frases-abas">
+        <div class="aba-item">
+          <button type="button" class="aba-frase ativa" data-modo="romantica">Romântica</button>
+        </div>
+        <div class="aba-item">
+          <button type="button" class="aba-frase" data-modo="intima">Mais íntima</button>
+        </div>
+        <div class="aba-item">
+          <button type="button" class="aba-frase" data-modo="fechada">Bem fechada</button>
+          <span class="selo-18" aria-label="Conteúdo adulto">🔞</span>
+        </div>
+      </div>
+      <div class="frase-atual" id="frase-atual"></div>
+      <button type="button" class="btn-trocar-frase" id="btn-trocar-frase">Próxima frase 💙</button>
+    </section>
+
+    <section class="musicas-lista" aria-label="Músicas do casal">
+      <div class="musica-box">
+        <div class="musica-info">🎵 <strong>Photograph</strong> — Ed Sheeran</div>
+        <iframe
+          class="spotify-frame"
+          src="https://open.spotify.com/embed/track/4GtPu4fwS5lkjBfiGNApjI?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Photograph — Ed Sheeran no Spotify"
+        ></iframe>
+        <p class="legenda-musica">Eu ainda quero que seja você, Adrielly.</p>
+      </div>
+
+      <div class="musica-box">
+        <div class="musica-info">🎵 <strong>No Escuro</strong> — Ana Gabriela</div>
+        <iframe
+          class="spotify-frame"
+          src="https://open.spotify.com/embed/track/2pWMc34naG2miGcu5R4kYY?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="No Escuro — Ana Gabriela no Spotify"
+        ></iframe>
+        <p class="legenda-musica">Eu quero que o mundo inteiro saiba.</p>
+      </div>
+
+      <div class="musica-box">
+        <div class="musica-info">🎵 <strong>Sure Thing</strong> — Miguel</div>
+        <iframe
+          class="spotify-frame"
+          src="https://open.spotify.com/embed/track/0JXXNGljqupsJaZsgSbMZV?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Sure Thing — Miguel no Spotify"
+        ></iframe>
+        <p class="legenda-musica">Você será o dinheiro, e eu serei o elástico.</p>
+      </div>
+
+      <div class="musica-box">
+        <div class="musica-info">🎵 <strong>It Will Rain</strong> — Bruno Mars</div>
+        <iframe
+          class="spotify-frame"
+          src="https://open.spotify.com/embed/track/0M3HkE321xpCbCYqVKzr1q?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="It Will Rain — Bruno Mars no Spotify"
+        ></iframe>
+        <p class="legenda-musica">Por você, eu vou tentar, tentar e tentar.</p>
+      </div>
+
+      <div class="musica-box">
+        <div class="musica-info">🎵 <strong>Faz Parte - Ao Vivo</strong> — Gabe</div>
+        <iframe
+          class="spotify-frame"
+          src="https://open.spotify.com/embed/track/7cbYn9U1p3DVL1d6XiHFMj?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Faz Parte - Ao Vivo — Gabe no Spotify"
+        ></iframe>
+        <p class="legenda-musica">Me desculpe por te machucar.</p>
+      </div>
+    </section>
+
+    <section class="video-tiktok-box" aria-label="Vídeos do TikTok">
+      <div class="video-tiktok-item">
+        <a
+          href="https://vt.tiktok.com/ZStd1DWx2/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="video-tiktok-link"
+        >
+          <span class="video-tiktok-selo">TikTok</span>
+          <strong>Um vídeo bom para você ver</strong>
+          <span class="video-tiktok-cta">Abrir no TikTok 💙</span>
+        </a>
+        <p class="legenda-musica">Separei para você ver quando estiver com calma.</p>
+      </div>
+
+      <div class="video-tiktok-item">
+        <a
+          href="https://vt.tiktok.com/ZStdJAn6v/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="video-tiktok-link"
+        >
+          <span class="video-tiktok-selo">TikTok</span>
+          <strong>Mais um para você</strong>
+          <span class="video-tiktok-cta">Abrir no TikTok 💙</span>
+        </a>
+        <p class="legenda-musica">Para você ver o quanto eu te amo.</p>
+      </div>
+
+      <div class="video-tiktok-item">
+        <a
+          href="https://vt.tiktok.com/ZStdd3Gr8/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="video-tiktok-link"
+        >
+          <span class="video-tiktok-selo">TikTok</span>
+          <strong>Mais um especial</strong>
+          <span class="video-tiktok-cta">Abrir no TikTok 💙</span>
+        </a>
+        <p class="legenda-musica">Propósitos com você.</p>
+      </div>
+    </section>
+
+    <section class="desabafo-box" aria-label="Cantinho de desabafo">
+      <div class="desabafo-titulo">Como minha princesa está hoje?</div>
+      <!-- Cole o textinho que a Adrielly te mandar aqui e faça commit -->
+      <div class="desabafo-fixo" id="texto-fixo-adrielly">
+        Ainda esperando o textinho da princesa por aqui... 💙
+      </div>
+      <textarea
+        id="campo-desabafo"
+        class="desabafo-texto"
+        placeholder="Escreva aqui o que quiser e toque em Enviar no WhatsApp (ou Copiar)..."
+      ></textarea>
+      <div class="desabafo-acoes">
+        <span class="desabafo-status" id="status-desabafo">Rascunho salvo neste aparelho</span>
+        <div class="botoes-desabafo">
+          <button type="button" class="btn-acao secundario" id="btn-limpar">Limpar</button>
+          <button type="button" class="btn-acao secundario" id="btn-copiar">Copiar</button>
+          <div class="enviar-wrap">
+            <button type="button" class="btn-acao" id="btn-whatsapp">Enviar no WhatsApp</button>
+            <span class="nota-seta">→ Para quando você estiver com tempo, meu anjo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="rodape">EU TE AMO, ADRIELLY 💙</p>
+
+    <section class="exclusivo-box" id="cofre-exclusivo" aria-label="Cofre exclusivo">
+      <span class="exclusivo-selo">🔒 Cofre exclusivo</span>
+      <form class="exclusivo-form" id="form-senha">
+        <input
+          type="password"
+          id="input-senha"
+          class="exclusivo-input"
+          placeholder="0000"
+          inputmode="numeric"
+          maxlength="4"
+          autocomplete="off"
+          aria-label="Digite o código da senha sem barra"
+        />
+        <button type="submit" class="btn-acao">Destrancar</button>
+      </form>
+      <p class="exclusivo-erro" id="erro-senha" aria-live="polite"></p>
+
+      <div class="exclusivo-revelado" id="exclusivo-revelado">
+        <span class="exclusivo-codigo-ativo" id="codigo-ativo"></span>
+        <p class="pergunta-coracao">
+          Você sabia que se tacarmos uma agulha direto no coração ele pararia?
+        </p>
+        <button type="button" class="btn-nao-sabia" id="btn-nao-sabia">Eu não sabia</button>
+        <div class="slide-exclusivo" id="slide-exclusivo">
+          <p class="frase-agulhas">
+            Mesmo que tacassem mil agulhas, se meu primeiro pensamento fosse você, Adrielly, ele continuaria batendo. 💙
+          </p>
+        </div>
+        <button type="button" class="btn-trancar-cofre" id="btn-trancar-cofre">
+          Trancar cofre novamente
+        </button>
+      </div>
+    </section>
+
+    <p class="criado-em">Site criado dia 25/12 às 6h30</p>
+    <div class="link-carta-wrap">
+      <button type="button" class="link-carta" id="btn-abrir-carta">Ler carta completa</button>
+    </div>
+  </main>
+
+  <div class="modal-carta" id="modal-carta" role="dialog" aria-modal="true" aria-labelledby="titulo-carta">
+    <div class="modal-carta-box">
+      <div class="modal-carta-topo">
+        <h2 class="modal-carta-titulo" id="titulo-carta">Para você, Adrielly</h2>
+        <button type="button" class="btn-acao secundario" id="btn-fechar-carta">Fechar</button>
+      </div>
+      <div class="modal-carta-texto" id="texto-carta">Adrielly,
+Eu estou escrevendo isso com o coração apertado, mas também com a necessidade muito real de olhar para os meus erros sem tentar me esconder atrás de desculpas vazias ou amenizar o que eu fiz. Eu sei que falhei com você, sei que te machuquei e sei que palavras, sozinhas, não apagam o que você sentiu. Ainda assim, eu precisava te dizer o quanto eu sinto de verdade.
+Eu errei feio com você — e o meu maior erro foi a traição. Ter outras pessoas, quebrar a nossa confiança e machucar o lugar mais sagrado que a gente tinha foi uma escolha minha, não um acidente, e eu assumo isso por inteiro. Também sei o peso das nossas brigas, da falta de calma e de como a gente se feriu até chegar ao ponto de se separar. Dói muito saber que fui exatamente a pessoa que te fez chorar, duvidar do próprio valor ou se sentir sozinha, quando o meu maior desejo sempre foi te ver em paz.
+Me perdoa. Me perdoa por ter traído a sua lealdade, por não ter sido o abrigo que você merecia, pelas brigas e por ter deixado o orgulho, a pressa, a falta de jeito ou a minha imaturidade falarem mais alto do que o cuidado que eu deveria ter com o seu coração. Eu não quero que você aceite o meu pedido de perdão por pena, nem por costume, e sei que não tenho o direito de cobrar nada de você. O seu sentimento é válido, e eu respeito cada segundo do que você precisa para processar isso.
+Mais do que pedir perdão, eu quero te mostrar que eu estou disposto a mudar de verdade. E mudar, para mim, não é fazer promessas bonitas que duram dois dias: é cortar qualquer brecha para isso se repetir, assumir responsabilidade pelos meus impulsos, aprender a conversar sem gritar ou ferir, rever atitudes, ouvir de coração aberto, pedir ajuda e provar com constância — não com pressa — que eu realmente entendi a gravidade do que eu fiz. Reconstruir confiança depois de uma traição leva tempo, exige transparência e começa com atitude, não com cobrança. Eu quero crescer, amadurecer e me tornar um homem melhor — não só para merecer ficar ao seu lado, mas porque você me inspira a querer ser alguém mais humano, mais atento e mais presente.
+Porque a verdade, Adrielly, é que eu amo você de um jeito que eu nunca soube explicar direito — profundo, real e que não passou com a separação. Eu amo o seu jeito, a sua luz, a sua presença, as pequenas coisas que só quem convive com você entende. Você virou morada nos meus pensamentos, referência do que importa e a pessoa com quem eu ainda sonho construir dias tranquilos, leves e cheios de parceria.
+Se você me der uma chance — mesmo que seja bem devagar, tijolo por tijolo, no seu ritmo — eu vou fazer o possível e o impossível para reconstruir a sua confiança, com humildade e sem defensiva. E se hoje você ainda precisar de silêncio, distância ou decidir que o melhor para você é seguir sem mim, eu vou respeitar isso também, porque o seu bem-estar importa mais do que o meu ego, sem deixar de te amar e sem deixar de trabalhar em mim para ser alguém à altura do que você merece.
+Eu te amo muito. De verdade. E sinto demais por ter te magoado.</div>
+      <div class="modal-carta-acoes">
+        <span class="desabafo-status" id="status-carta"></span>
+        <button type="button" class="btn-acao secundario" id="btn-copiar-carta">Copiar carta</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="btn-topo" id="btn-topo" aria-label="Voltar ao topo">↑ Topo</button>
+
+  <script>
+    const DATA_INICIO = new Date("2026-09-10T00:00:00-03:00");
+    const WHATS_NUMERO = "5527996232887";
+    const SENHAS_EXCLUSIVAS = ["2103", "3105"];
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const FRASES = {
+      romantica: [
+        "Entre tantos caminhos, eu escolheria você de novo.",
+        "Seu nome muda o meu dia em segundos.",
+        "Onde você estiver, é o meu lugar favorito.",
+        "Se o mundo ficasse em silêncio, eu ainda reconheceria a tua voz.",
+        "Tem gente que passa; você virou casa.",
+        "Até os dias comuns ganham sentido quando eu lembro de você."
+      ],
+      intima: [
+        "Queria você bem perto agora, sem pressa de nada.",
+        "Aquele silêncio bom que só existe quando estou contigo.",
+        "Meu pensamento favorito do dia sempre começa em você.",
+        "Só um abraço teu já desmonta qualquer cansaço que eu trago.",
+        "Queria te olhar com calma até você ficar sem graça.",
+        "Entre o barulho de fora e o teu colo, eu escolho ficar."
+      ],
+      fechada: [
+        "Isso aqui fica só entre nós dois.",
+        "Queria te encostar na parede e fazer você esquecer o relógio.",
+        "Deixa a porta fechada, que hoje eu não tenho pressa nenhuma.",
+        "Provar cada pedacinho desse seu corpo será um privilégio para mim.",
+        "Se você gosta tanto de água, hoje à noite você terá um esguicho.",
+        "Sem pressa, sem pudor e com você pedindo mais."
+      ]
+    };
+
+    const anteriores = {
+      meses: null,
+      dias: null,
+      horas: null,
+      minutos: null,
+      segundos: null,
+      "total-dias": null,
+    };
+
+    function setValorComSlide(id, novoValor) {
+      const el = document.getElementById(id);
+      if (!el || anteriores[id] === novoValor) return;
+
+      anteriores[id] = novoValor;
+      el.textContent = novoValor;
+      el.classList.remove("slide-up");
+      void el.offsetWidth;
+      el.classList.add("slide-up");
+    }
+
+    function calcularMesesEDias(inicio, agora) {
+      if (agora <= inicio) return { meses: 0, dias: 0, restoMs: 0 };
+
+      let meses =
+        (agora.getFullYear() - inicio.getFullYear()) * 12 +
+        (agora.getMonth() - inicio.getMonth());
+
+      let ancora = new Date(inicio.getTime());
+      ancora.setMonth(ancora.getMonth() + meses);
+
+      if (ancora > agora) {
+        meses -= 1;
+        ancora = new Date(inicio.getTime());
+        ancora.setMonth(ancora.getMonth() + meses);
+      }
+
+      const restoMs = agora - ancora;
+      const dias = Math.floor(restoMs / (1000 * 60 * 60 * 24));
+      return { meses, dias, restoMs: restoMs % (1000 * 60 * 60 * 24) };
+    }
+
+    function atualizarContador() {
+      const agora = new Date();
+      const diffTotal = Math.max(0, agora - DATA_INICIO);
+      const totalDias = Math.floor(diffTotal / (1000 * 60 * 60 * 24));
+
+      const { meses, dias, restoMs } = calcularMesesEDias(DATA_INICIO, agora);
+      let diff = Math.max(0, restoMs);
+      const horas = pad(Math.floor(diff / (1000 * 60 * 60)));
+      diff %= 1000 * 60 * 60;
+      const minutos = pad(Math.floor(diff / (1000 * 60)));
+      diff %= 1000 * 60;
+      const segundos = pad(Math.floor(diff / 1000));
+
+      setValorComSlide("meses", String(meses));
+      setValorComSlide("dias", String(dias));
+      setValorComSlide("horas", horas);
+      setValorComSlide("minutos", minutos);
+      setValorComSlide("segundos", segundos);
+      setValorComSlide("total-dias", String(totalDias));
+    }
+
+    function criarCoracoesAzuis() {
+      const container = document.getElementById("coracoes");
+      const quantidade = 26;
+      const tons = ["#59b8ff", "#87ceff", "#3b9eff", "#a8dcff"];
+
+      for (let i = 0; i < quantidade; i++) {
+        const heart = document.createElement("span");
+        heart.className = "coracao";
+        heart.textContent = "💙";
+
+        const duration = 6.5 + Math.random() * 7.5;
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = 9 + Math.random() * 6 + "px";
+        heart.style.animationDuration = duration + "s";
+        heart.style.animationDelay = -(Math.random() * duration) + "s";
+        heart.style.setProperty("--drift", (Math.random() * 36 - 18).toFixed(1) + "px");
+        heart.style.color = tons[i % tons.length];
+
+        container.appendChild(heart);
+      }
+    }
+
+    function configurarFrases() {
+      let modoAtual = "romantica";
+      const indices = { romantica: 0, intima: 0, fechada: 0 };
+      const textoEl = document.getElementById("frase-atual");
+      const btnTrocar = document.getElementById("btn-trocar-frase");
+      const abas = document.querySelectorAll(".aba-frase");
+
+      function aplicarTemaFundo(modo) {
+        const root = document.documentElement;
+        root.classList.remove("tema-romantica", "tema-intima", "tema-fechada");
+        root.classList.add("tema-" + modo);
+        document.body.classList.remove("tema-romantica", "tema-intima", "tema-fechada");
+        document.body.classList.add("tema-" + modo);
+      }
+
+      function renderizar() {
+        const lista = FRASES[modoAtual];
+        textoEl.textContent = lista[indices[modoAtual] % lista.length];
+        aplicarTemaFundo(modoAtual);
+      }
+
+      abas.forEach((aba) => {
+        aba.addEventListener("click", () => {
+          modoAtual = aba.dataset.modo;
+          abas.forEach((item) => item.classList.toggle("ativa", item === aba));
+          renderizar();
+        });
+      });
+
+      btnTrocar.addEventListener("click", () => {
+        indices[modoAtual] += 1;
+        renderizar();
+      });
+
+      renderizar();
+    }
+
+    function configurarDesabafo() {
+      const chave = "desabafo_adrielly_v1";
+      const campo = document.getElementById("campo-desabafo");
+      const status = document.getElementById("status-desabafo");
+      const btnCopiar = document.getElementById("btn-copiar");
+      const btnLimpar = document.getElementById("btn-limpar");
+      const btnWhats = document.getElementById("btn-whatsapp");
+
+      try {
+        const salvo = localStorage.getItem(chave);
+        if (salvo) {
+          campo.value = salvo;
+          status.textContent = "Rascunho recuperado";
+        }
+      } catch (_) {}
+
+      campo.addEventListener("input", () => {
+        try {
+          localStorage.setItem(chave, campo.value);
+          status.textContent = "Rascunho salvo neste aparelho";
+        } catch (_) {
+          status.textContent = "Pronto para enviar";
+        }
+      });
+
+      btnCopiar.addEventListener("click", async () => {
+        const texto = campo.value.trim();
+        if (!texto) {
+          status.textContent = "Escreva algo primeiro";
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(texto);
+          status.textContent = "Copiado! Cole no WhatsApp 💙";
+        } catch (_) {
+          campo.select();
+          status.textContent = "Selecionado — copie manualmente";
+        }
+      });
+
+      btnWhats.addEventListener("click", () => {
+        const texto = campo.value.trim();
+        if (!texto) {
+          status.textContent = "Escreva algo antes de enviar";
+          return;
+        }
+        const url = `https://wa.me/${WHATS_NUMERO}?text=${encodeURIComponent(texto)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+        status.textContent = "Abrindo WhatsApp...";
+      });
+
+      btnLimpar.addEventListener("click", () => {
+        campo.value = "";
+        try { localStorage.removeItem(chave); } catch (_) {}
+        status.textContent = "Limpo";
+      });
+    }
+
+    function configurarExclusivo() {
+      const form = document.getElementById("form-senha");
+      const input = document.getElementById("input-senha");
+      const erro = document.getElementById("erro-senha");
+      const codigoAtivo = document.getElementById("codigo-ativo");
+      const revelado = document.getElementById("exclusivo-revelado");
+      const btnNaoSabia = document.getElementById("btn-nao-sabia");
+      const slide = document.getElementById("slide-exclusivo");
+      const btnTrancar = document.getElementById("btn-trancar-cofre");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const digitado = input.value.replace(/\D/g, "").trim();
+
+        if (SENHAS_EXCLUSIVAS.includes(digitado)) {
+          erro.textContent = "";
+          codigoAtivo.textContent = `Código ${digitado} liberado`;
+          form.style.display = "none";
+          revelado.classList.add("visivel");
+        } else {
+          erro.textContent = "Senha incorreta.";
+          input.classList.remove("tremer");
+          void input.offsetWidth;
+          input.classList.add("tremer");
+          input.focus();
+        }
+      });
+
+      btnNaoSabia.addEventListener("click", () => {
+        slide.classList.add("aberto");
+        btnNaoSabia.disabled = true;
+        btnNaoSabia.textContent = "Eu não sabia 💙";
+      });
+
+      btnTrancar.addEventListener("click", () => {
+        slide.classList.remove("aberto");
+        revelado.classList.remove("visivel");
+        btnNaoSabia.disabled = false;
+        btnNaoSabia.textContent = "Eu não sabia";
+        codigoAtivo.textContent = "";
+        erro.textContent = "";
+        input.value = "";
+        form.style.display = "flex";
+      });
+    }
+
+    function configurarCarta() {
+      const modal = document.getElementById("modal-carta");
+      const btnAbrir = document.getElementById("btn-abrir-carta");
+      const btnFechar = document.getElementById("btn-fechar-carta");
+      const btnCopiar = document.getElementById("btn-copiar-carta");
+      const textoCarta = document.getElementById("texto-carta");
+      const status = document.getElementById("status-carta");
+
+      const abrir = () => {
+        status.textContent = "";
+        modal.classList.add("aberto");
+      };
+      const fechar = () => modal.classList.remove("aberto");
+
+      btnAbrir.addEventListener("click", abrir);
+      btnFechar.addEventListener("click", fechar);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) fechar();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("aberto")) fechar();
+      });
+
+      btnCopiar.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(textoCarta.textContent.trim());
+          status.textContent = "Carta copiada";
+        } catch (_) {
+          status.textContent = "Selecione o texto para copiar";
+        }
+      });
+    }
+
+    function configurarBotaoTopo() {
+      const btnTopo = document.getElementById("btn-topo");
+      const verificarRolagem = () => {
+        btnTopo.classList.toggle("visivel", window.scrollY > 280);
+      };
+      window.addEventListener("scroll", verificarRolagem, { passive: true });
+      btnTopo.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      verificarRolagem();
+    }
+
+    criarCoracoesAzuis();
+    atualizarContador();
+    configurarFrases();
+    configurarDesabafo();
+    configurarExclusivo();
+    configurarCarta();
+    configurarBotaoTopo();
+    setInterval(atualizarContador, 1000);
+  </script>
+</body>
+</html>
